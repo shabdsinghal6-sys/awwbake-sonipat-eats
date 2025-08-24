@@ -18,6 +18,9 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        hero: "bg-bakery-warm text-bakery-cream hover:bg-bakery-brown shadow-lg hover:shadow-xl transition-all duration-300",
+        order: "bg-bakery-gold text-bakery-brown hover:bg-bakery-gold/90 font-semibold shadow-lg hover:shadow-xl transition-all duration-300",
+        soft: "bg-bakery-soft text-bakery-brown hover:bg-bakery-soft/80 border border-bakery-warm/20",
       },
       size: {
         default: "h-10 px-4 py-2",

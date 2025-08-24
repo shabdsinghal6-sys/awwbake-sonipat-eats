@@ -52,6 +52,13 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				bakery: {
+					warm: 'hsl(var(--bakery-warm))',
+					cream: 'hsl(var(--bakery-cream))',
+					gold: 'hsl(var(--bakery-gold))',
+					brown: 'hsl(var(--bakery-brown))',
+					soft: 'hsl(var(--bakery-soft))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
