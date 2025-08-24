@@ -66,7 +66,7 @@ export const About = () => {
                 goods has never been easier.
               </p>
               <Button variant="hero" size="lg">
-                Order Now & Taste the Difference
+                Visit Us & Experience the Magic
               </Button>
             </div>
             <div className="space-y-6">

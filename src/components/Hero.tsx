@@ -24,22 +24,22 @@ export const Hero = () => {
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold text-bakery-cream mb-6 leading-tight">
-            Fresh Baked
-            <span className="block text-bakery-gold">Every Day</span>
+            Artistry in
+            <span className="block text-bakery-gold">Every Bite</span>
           </h1>
           
           <p className="text-xl text-bakery-cream/90 mb-8 leading-relaxed">
-            Experience the authentic taste of traditional baking with modern convenience. 
-            Order your favorite cakes, pastries, and breads online for delivery in Sonipat.
+            Where tradition meets passion. Discover the story behind Sonipat's most beloved bakery, 
+            where each creation is a masterpiece crafted with love and time-honored techniques.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
             <Button variant="hero" size="lg" className="text-lg px-8">
-              Order Now
+              Discover Our Story
               <ArrowRight className="h-5 w-5" />
             </Button>
             <Button variant="soft" size="lg" className="text-lg px-8">
-              View Menu
+              Explore Creations
             </Button>
           </div>
           

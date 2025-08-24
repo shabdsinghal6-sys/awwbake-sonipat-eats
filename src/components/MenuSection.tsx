@@ -133,10 +133,10 @@ export const MenuSection = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="hero" size="lg" className="px-12">
-              View Full Collection
+              Explore Full Collection
             </Button>
             <Button variant="soft" size="lg" className="px-12">
-              Custom Orders
+              Learn About Custom Creations
             </Button>
           </div>
         </div>

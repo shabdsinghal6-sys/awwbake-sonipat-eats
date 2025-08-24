@@ -26,9 +26,9 @@ export const Header = () => {
               <Phone className="h-4 w-4 mr-1" />
               <span>+91 98765 43210</span>
             </div>
-            <Button variant="order" size="sm">
-              <ShoppingCart className="h-4 w-4" />
-              Order Now
+            <Button variant="soft" size="sm">
+              <Phone className="h-4 w-4" />
+              Visit Us
             </Button>
           </div>
         </div>
