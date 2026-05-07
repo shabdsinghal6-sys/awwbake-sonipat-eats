@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Heart, Sparkles, Award } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import bakingProcess from "@/assets/baking-process.jpg";
 
 const craftSteps = [
@@ -34,7 +35,7 @@ export const Craftsmanship = () => {
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <Badge variant="secondary" className="mb-4 text-bakery-warm bg-bakery-soft">
             The Art of Baking
           </Badge>
@@ -45,22 +46,22 @@ export const Craftsmanship = () => {
             Behind every delicious bite lies hours of careful preparation, 
             traditional techniques, and an unwavering commitment to excellence.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
-          <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-warm rounded-2xl opacity-20 blur-xl" />
+          <Reveal animation="fade-in-left" className="relative">
+            <div className="absolute -inset-4 bg-gradient-warm rounded-2xl opacity-20 blur-xl animate-pulse" />
             <img 
               src={bakingProcess} 
               alt="Master baker at work"
-              className="relative rounded-2xl shadow-warm w-full h-96 object-cover"
+              className="relative rounded-2xl shadow-warm w-full h-96 object-cover transition-transform duration-700 hover:scale-[1.02]"
             />
             <div className="absolute top-6 left-6 bg-bakery-cream/90 backdrop-blur-sm rounded-full px-4 py-2">
               <span className="text-sm font-semibold text-bakery-brown">Master Baker at Work</span>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="space-y-8">
+          <Reveal animation="fade-in-right" className="space-y-8">
             <div>
               <h3 className="text-3xl font-bold text-bakery-brown mb-6">
                 The Magic Behind Every Creation
@@ -79,9 +80,9 @@ export const Craftsmanship = () => {
 
             <div className="grid gap-4">
               {craftSteps.map((step, index) => (
-                <Card key={index} className="border-bakery-warm/10 hover:border-bakery-warm/30 transition-colors">
+                <Card key={index} className="border-bakery-warm/10 hover:border-bakery-warm/30 transition-all duration-300 hover:translate-x-2 hover:shadow-soft">
                   <CardContent className="flex items-center p-4">
-                    <div className="w-12 h-12 bg-bakery-soft rounded-full flex items-center justify-center mr-4">
+                    <div className="w-12 h-12 bg-bakery-soft rounded-full flex items-center justify-center mr-4 transition-transform duration-300 group-hover:rotate-12">
                       <step.icon className="h-6 w-6 text-bakery-warm" />
                     </div>
                     <div className="flex-1">
@@ -97,10 +98,10 @@ export const Craftsmanship = () => {
                 </Card>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="bg-gradient-to-r from-bakery-soft/50 to-bakery-cream/50 rounded-2xl p-8 md:p-12 text-center">
+        <Reveal animation="scale-in" className="bg-gradient-to-r from-bakery-soft/50 to-bakery-cream/50 rounded-2xl p-8 md:p-12 text-center">
           <h3 className="text-3xl font-bold text-bakery-brown mb-4">
             Taste the Difference
           </h3>
@@ -124,7 +125,7 @@ export const Craftsmanship = () => {
               <div className="text-sm">Fresh Daily</div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
