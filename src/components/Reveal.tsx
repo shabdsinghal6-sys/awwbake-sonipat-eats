@@ -4,6 +4,13 @@ import { cn } from "@/lib/utils";
 
 type Animation = "fade-in" | "fade-in-left" | "fade-in-right" | "scale-in";
 
+const animationClasses: Record<Animation, string> = {
+  "fade-in": "animate-fade-in",
+  "fade-in-left": "animate-fade-in-left",
+  "fade-in-right": "animate-fade-in-right",
+  "scale-in": "animate-scale-in",
+};
+
 interface RevealProps {
   children: ReactNode;
   animation?: Animation;
@@ -23,7 +30,7 @@ export const Reveal = ({
       ref={ref}
       className={cn(
         "opacity-0",
-        visible && `animate-${animation}`,
+        visible && animationClasses[animation],
         className
       )}
       style={{ animationDelay: visible ? `${delay}ms` : undefined }}
