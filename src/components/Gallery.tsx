@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Reveal } from "@/components/Reveal";
 import bakeryInterior from "@/assets/bakery-interior.jpg";
 import cakeShowcase from "@/assets/cake-showcase.jpg";
 import artisanBreads from "@/assets/artisan-breads.jpg";
@@ -35,21 +36,24 @@ export const Gallery = () => {
   return (
     <section className="py-20 bg-gradient-to-b from-bakery-cream to-bakery-soft/30">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl font-bold text-bakery-brown mb-4">A Feast for the Eyes</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Every creation tells a story of passion, tradition, and artistry. 
             Experience the beauty that goes into every bite.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 gap-8">
           {galleryItems.map((item, index) => (
+            <Reveal
+              key={item.id}
+              animation="scale-in"
+              delay={index * 120}
+              className={index === 0 ? 'md:col-span-2' : ''}
+            >
             <Card 
-              key={item.id} 
-              className={`group overflow-hidden border-none shadow-soft hover:shadow-warm transition-all duration-500 ${
-                index === 0 ? 'md:col-span-2' : ''
-              }`}
+              className={`group overflow-hidden border-none shadow-soft hover:shadow-warm transition-all duration-500 hover:-translate-y-1`}
             >
               <div className="relative overflow-hidden">
                 <img 
@@ -66,15 +70,16 @@ export const Gallery = () => {
                 </div>
               </div>
             </Card>
+            </Reveal>
           ))}
         </div>
 
-        <div className="text-center mt-16">
+        <Reveal className="text-center mt-16" delay={200}>
           <p className="text-2xl text-bakery-brown font-medium mb-6">
             "Every day, we create edible art that brings joy to your table"
           </p>
           <div className="w-24 h-1 bg-gradient-warm mx-auto rounded-full" />
-        </div>
+        </Reveal>
       </div>
     </section>
   );
