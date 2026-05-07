@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Award, Clock, Users, Sparkles } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const features = [
   {
@@ -29,25 +30,27 @@ export const About = () => {
   return (
     <section id="about" className="py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl font-bold text-bakery-brown mb-4">Why Choose Aww Bake?</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Since our establishment, we've been committed to bringing you the finest baked goods 
             with traditional techniques and modern convenience.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {features.map((feature, index) => (
-            <Card key={index} className="text-center group hover:shadow-lg transition-all duration-300 border-bakery-warm/10">
+            <Reveal key={index} animation="scale-in" delay={index * 100}>
+            <Card className="text-center group hover:shadow-lg hover:-translate-y-2 transition-all duration-300 border-bakery-warm/10 h-full">
               <CardContent className="pt-8 pb-6">
-                <div className="w-16 h-16 bg-bakery-soft rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-bakery-warm/20 transition-colors">
-                  <feature.icon className="h-8 w-8 text-bakery-warm" />
+                <div className="w-16 h-16 bg-bakery-soft rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-bakery-warm/20 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
+                  <feature.icon className="h-8 w-8 text-bakery-warm transition-transform duration-500 group-hover:scale-110" />
                 </div>
                 <h3 className="text-xl font-semibold text-bakery-brown mb-3">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
               </CardContent>
             </Card>
+            </Reveal>
           ))}
         </div>
 

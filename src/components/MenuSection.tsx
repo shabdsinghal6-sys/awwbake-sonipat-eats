@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShoppingCart, Heart } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import cakesSelection from "@/assets/cakes-selection.jpg";
 import breadsPastries from "@/assets/breads-pastries.jpg";
 
@@ -47,13 +48,13 @@ export const MenuSection = () => {
   return (
     <section id="menu" className="py-20 bg-bakery-soft/30">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl font-bold text-bakery-brown mb-4">Our Signature Creations</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Each item is a masterpiece, crafted with passion and perfection. 
             Discover the artistry behind every bite.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <Button variant="hero" className="h-12">All Creations</Button>
@@ -63,8 +64,9 @@ export const MenuSection = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {menuItems.map((item) => (
-            <Card key={item.id} className="group hover:shadow-warm transition-all duration-500 border-bakery-warm/10 overflow-hidden bg-gradient-to-br from-background to-bakery-soft/20">
+          {menuItems.map((item, index) => (
+            <Reveal key={item.id} animation="fade-in" delay={index * 120}>
+            <Card className="group hover:shadow-warm transition-all duration-500 border-bakery-warm/10 overflow-hidden bg-gradient-to-br from-background to-bakery-soft/20 hover:-translate-y-2">
               <div className="relative overflow-hidden">
                 <img 
                   src={item.image} 
@@ -120,6 +122,7 @@ export const MenuSection = () => {
                 </div>
               </CardContent>
             </Card>
+            </Reveal>
           ))}
         </div>
 
